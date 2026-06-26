@@ -25,6 +25,8 @@ import { textButtonLeftImageRightBlockSchema } from '@/components/blocks/text-bu
 import { quoteBlockSchema } from '@/components/blocks/quote';
 import { formLeftTextButtonRightBlockSchema } from '@/components/blocks/form-left-text-button-right';
 import { mapWideBlockSchema } from '@/components/blocks/map-wide';
+import { faqAccordionBlockSchema } from '@/components/blocks/faq-accordion';
+import { chartBlockSchema } from '@/components/blocks/chart';
 
 const Page: Collection = {
   label: 'Pages',
@@ -50,6 +52,8 @@ const Page: Collection = {
         visualSelector: true,
       },
       templates: [
+        faqAccordionBlockSchema as any,
+        chartBlockSchema as any,
         heroImageCarouselBlockSchema as any,
         twoColTextBlockSchema as any,
         threeColIconFeatureBlockSchema as any,

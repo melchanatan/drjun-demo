@@ -26,6 +26,8 @@ import { TextButtonLeftImageRight } from "./text-button-left-image-right";
 import { QuoteBlock } from "./quote";
 import { FormLeftTextButtonRight } from "./form-left-text-button-right";
 import { MapWide } from "./map-wide";
+import { FaqAccordion } from "./faq-accordion";
+import { ChartBlock } from "./chart";
 
 export const Blocks = (props: Omit<Page, "id" | "_sys" | "_values">) => {
   if (!props.blocks) return null;
@@ -44,6 +46,10 @@ export const Blocks = (props: Omit<Page, "id" | "_sys" | "_values">) => {
 
 const Block = (block: PageBlocks) => {
   switch (block.__typename) {
+    case "PageBlocksFaqAccordion":
+      return <FaqAccordion data={block} />;
+    case "PageBlocksChartBlock":
+      return <ChartBlock data={block} />;
     case "PageBlocksHeroImageCarousel":
       return <HeroImageCarousel data={block} />;
     case "PageBlocksTwoColText":
