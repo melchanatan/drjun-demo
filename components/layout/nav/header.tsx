@@ -34,7 +34,7 @@ export const Header = () => {
             </div>
           )}
           <span className="font-sans text-xl font-bold tracking-tight text-primary-navy">
-            {header.name || "AESTHETIQUE"}
+            {header.name || "Dr. Jun Clinic"}
           </span>
         </Link>
 

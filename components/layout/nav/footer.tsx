@@ -28,7 +28,7 @@ export const Footer = () => {
               </div>
             )}
             <span className="font-sans text-lg font-bold tracking-tight text-primary-navy">
-              {header?.name || "AESTHETIQUE"}
+              {header?.name || "Dr. Jun Clinic"}
             </span>
           </div>
 
@@ -53,7 +53,7 @@ export const Footer = () => {
 
         {/* Footer Bottom copyright and links */}
         <div className="mt-8 pt-8 border-t border-light-gray-blue/30 flex flex-col md:flex-row items-center justify-between gap-4 text-xs font-mitr text-text-secondary font-light">
-          <p>© {new Date().getFullYear()} {header?.name || "AESTHETIQUE"}. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} {header?.name || "Dr. Jun Clinic"}. All rights reserved.</p>
           <div className="flex gap-6">
             <Link href="/cookie-policy" className="hover:text-primary-navy transition-colors">นโยบายคุกกี้</Link>
             <Link href="/privacy-policy" className="hover:text-primary-navy transition-colors">นโยบายความเป็นส่วนตัว</Link>

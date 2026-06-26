@@ -20,8 +20,8 @@ const mitr = Mitr({
 });
 
 export const metadata: Metadata = {
-  title: "AESTHETIQUE - Premium Korean Dermatology",
-  description: "Advanced skin treatments and medical dermatology with a Korean aesthetic.",
+  title: "Dr. Jun Clinic - ดร.จุน คลินิกเวชกรรม เชียงใหม่",
+  description: "ดูแลผิวพรรณ เลเซอร์ และการปรับรูปหน้าระดับพรีเมียมในเชียงใหม่ โครงการ Star Avenue 5 หางดง",
 };
 
 export default function RootLayout({

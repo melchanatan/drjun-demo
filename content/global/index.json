@@ -5,7 +5,7 @@
       "color": "orange",
       "style": "float"
     },
-    "name": "AESTHETIQUE",
+    "name": "Dr. Jun Clinic",
     "color": "default",
     "nav": [
       {
@@ -38,27 +38,15 @@
     "social": [
       {
         "icon": {
-          "name": "FaLinkedin"
+          "name": "FaFacebook"
         },
-        "url": "https://www.linkedin.com/company/tinacms"
+        "url": "https://www.facebook.com/drjunclinic/"
       },
       {
         "icon": {
-          "name": "FaGithub"
+          "name": "FaLine"
         },
-        "url": "https://github.com/tinacms/tinacms"
-      },
-      {
-        "icon": {
-          "name": "FaYoutube"
-        },
-        "url": "https://www.youtube.com/@TinaCMS"
-      },
-      {
-        "icon": {
-          "name": "FaXTwitter"
-        },
-        "url": "https://x.com/TinaCMS"
+        "url": "https://line.me/R/ti/p/%40drjunclinic"
       }
     ]
   },
