@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "skills": {
+    "tina-cms": {
+      "source": "smithery.ai",
+      "sourceType": "well-known",
+      "computedHash": "1da22ac01b29d7977e9e2ae765c8a655fa14f52b2ab47fe82d1c67a6b7073913"
+    }
+  }
+}
