@@ -23,6 +23,12 @@ const nextConfig: NextConfig = {
         hostname: 'images.pexels.com',
         port: '',
       },
+      // use mcp to pull image instead.
+      {
+        protocol: 'https',
+        hostname: 'drjunclinicth.com',
+        port: '',
+      }
     ],
   },
   async headers() {
