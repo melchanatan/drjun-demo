@@ -1,82 +1,102 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { Icon } from "../../icon";
 import { useLayout } from "../layout-context";
 import { Menu, X } from "lucide-react";
 
 export const Header = () => {
-  const { globalSettings, theme } = useLayout();
+  const { globalSettings } = useLayout();
   const header = globalSettings!.header!;
+  const [menuState, setMenuState] = useState(false);
 
-  const [menuState, setMenuState] = React.useState(false)
   return (
-    <header>
-      <nav
-        data-state={menuState && 'active'}
-        className="bg-background/50 fixed z-20 w-full border-b backdrop-blur-3xl">
-        <div className="mx-auto max-w-6xl px-6 transition-all duration-300">
-          <div className="relative flex flex-wrap items-center justify-between gap-6 py-3 lg:gap-0 lg:py-4">
-            <div className="flex w-full items-center justify-between gap-12">
-              <Link
-                href="/"
-                aria-label="home"
-                className="flex items-center space-x-2">
-                <Icon
-                  parentColor={header.color!}
-                  data={{
-                    name: header.icon!.name,
-                    color: header.icon!.color,
-                    style: header.icon!.style,
-                  }}
-                />{" "}
-                <span>
-                  {header.name}
-                </span>
-              </Link>
-
-              <button
-                onClick={() => setMenuState(!menuState)}
-                aria-label={menuState == true ? 'Close Menu' : 'Open Menu'}
-                className="relative z-20 -m-2.5 -mr-4 block cursor-pointer p-2.5 lg:hidden">
-                <Menu className="in-data-[state=active]:rotate-180 in-data-[state=active]:scale-0 in-data-[state=active]:opacity-0 m-auto size-6 duration-200" />
-                <X className="in-data-[state=active]:rotate-0 in-data-[state=active]:scale-100 in-data-[state=active]:opacity-100 absolute inset-0 m-auto size-6 -rotate-180 scale-0 opacity-0 duration-200" />
-              </button>
-
-              <div className="hidden lg:block">
-                <ul className="flex gap-8 text-sm">
-                  {header.nav!.map((item, index) => (
-                    <li key={index}>
-                      <Link
-                        href={item!.href!}
-                        className="text-muted-foreground hover:text-accent-foreground block duration-150">
-                        <span>{item!.label}</span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+    <header className="sticky top-0 z-50 w-full h-20 bg-white/85 backdrop-blur-md border-b border-light-gray-blue/40">
+      <nav className="mx-auto max-w-[1200px] h-full px-6 flex items-center justify-between">
+        {/* Logo and Brand */}
+        <Link
+          href="/"
+          aria-label="home"
+          className="flex items-center space-x-2.5 text-primary-navy group"
+        >
+          {header.icon && (
+            <div className="size-9 rounded-full bg-[#E5EEF9] flex items-center justify-center text-primary-navy group-hover:scale-105 transition duration-300">
+              <Icon
+                parentColor={header.color!}
+                data={{
+                  name: header.icon.name,
+                  color: header.icon.color,
+                  style: "float",
+                }}
+                className="size-5 text-primary-navy"
+              />
             </div>
+          )}
+          <span className="font-sans text-xl font-bold tracking-tight text-primary-navy">
+            {header.name || "AESTHETIQUE"}
+          </span>
+        </Link>
 
-            <div className="bg-background in-data-[state=active]:block lg:in-data-[state=active]:flex mb-6 hidden w-full flex-wrap items-center justify-end space-y-8 rounded-3xl border p-6 shadow-2xl shadow-zinc-300/20 md:flex-nowrap lg:m-0 lg:flex lg:w-fit lg:gap-6 lg:space-y-0 lg:border-transparent lg:bg-transparent lg:p-0 lg:shadow-none dark:shadow-none dark:lg:bg-transparent">
-              <div className="lg:hidden">
-                <ul className="space-y-6 text-base">
-                  {header.nav!.map((item, index) => (
-                    <li key={index}>
-                      <Link
-                        href={item!.href!}
-                        className="text-muted-foreground hover:text-accent-foreground block duration-150">
-                        <span>{item!.label}</span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
+        {/* Center/Right Navigation links for Desktop */}
+        <div className="hidden lg:flex items-center gap-8">
+          <ul className="flex gap-8 text-sm font-sans font-medium text-text-secondary">
+            {header.nav!.map((item, index) => (
+              <li key={index}>
+                <Link
+                  href={item!.href!}
+                  className="hover:text-primary-navy transition duration-150 relative py-1 after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 hover:after:w-full after:bg-accent-coral after:transition-all after:duration-200"
+                >
+                  {item!.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
+
+        {/* Desktop CTA Button */}
+        <div className="hidden lg:block">
+          <Link
+            href="/contact-us"
+            className="font-sans inline-flex items-center justify-center rounded-full bg-accent-coral text-white hover:bg-accent-coral/95 transition-all duration-300 hover:scale-102 hover:shadow-md active:scale-98 h-11 px-6 text-sm font-semibold shadow-xs"
+          >
+            จองคิวแพทย์
+          </Link>
+        </div>
+
+        {/* Mobile Hamburger menu */}
+        <button
+          onClick={() => setMenuState(!menuState)}
+          aria-label={menuState ? "Close Menu" : "Open Menu"}
+          className="relative z-50 block lg:hidden p-2 text-primary-navy"
+        >
+          {menuState ? <X className="size-6 animate-in fade-in zoom-in-50 duration-200" /> : <Menu className="size-6" />}
+        </button>
+
+        {/* Mobile Slide-out Menu Overlay */}
+        {menuState && (
+          <div className="fixed inset-x-0 top-20 bg-white/95 backdrop-blur-lg border-b border-light-gray-blue/50 shadow-lg p-8 animate-in slide-in-from-top duration-300 lg:hidden z-40">
+            <ul className="flex flex-col gap-6 text-lg font-sans font-medium text-text-secondary">
+              {header.nav!.map((item, index) => (
+                <li key={index} onClick={() => setMenuState(false)}>
+                  <Link href={item!.href!} className="hover:text-primary-navy block py-2">
+                    {item!.label}
+                  </Link>
+                </li>
+              ))}
+              <li className="pt-4 border-t border-light-gray-blue/50" onClick={() => setMenuState(false)}>
+                <Link
+                  href="/contact-us"
+                  className="font-sans flex w-full items-center justify-center rounded-full bg-accent-coral text-white hover:bg-accent-coral/95 transition duration-300 h-12 text-base font-semibold shadow-xs"
+                >
+                  จองคิวแพทย์
+                </Link>
+              </li>
+            </ul>
+          </div>
+        )}
       </nav>
     </header>
-  )
-}
+  );
+};
+

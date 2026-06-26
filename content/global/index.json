@@ -5,20 +5,32 @@
       "color": "orange",
       "style": "float"
     },
-    "name": "Tina Starter",
+    "name": "AESTHETIQUE",
     "color": "default",
     "nav": [
       {
         "href": "/",
-        "label": "Home"
+        "label": "หน้าแรก"
       },
       {
-        "href": "/about",
-        "label": "About"
+        "href": "/about-us",
+        "label": "เกี่ยวกับเรา"
       },
       {
-        "href": "/posts",
-        "label": "Blog"
+        "href": "/acne-treatment",
+        "label": "รักษาสิว"
+      },
+      {
+        "href": "/other-services",
+        "label": "บริการอื่นๆ"
+      },
+      {
+        "href": "/reviews",
+        "label": "รีวิวลูกค้า"
+      },
+      {
+        "href": "/contact-us",
+        "label": "ติดต่อเรา"
       }
     ]
   },
